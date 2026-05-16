@@ -1,13 +1,14 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #10141d;
+  --foreground: #f8fbff;
+  --muted: #aab4c2;
+  --panel: #18202c;
+  --line: rgba(255, 255, 255, 0.14);
+  --danger: #ff6b5f;
+  --green: #42b883;
+  --gold: #f5b942;
+  --blue: #5ab8ff;
+  --red: #e84d3d;
 }
 
 html {
@@ -22,8 +23,6 @@ body {
 
 body {
   min-height: 100%;
-  display: flex;
-  flex-direction: column;
   color: var(--foreground);
   background: var(--background);
   font-family: Arial, Helvetica, sans-serif;
@@ -42,8 +41,622 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+button,
+input {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+.appShell {
+  min-height: 100vh;
+  width: 100%;
+  padding: 24px;
+  background:
+    linear-gradient(180deg, rgba(90, 184, 255, 0.08), transparent 38%),
+    radial-gradient(circle at top left, rgba(232, 77, 61, 0.14), transparent 28%),
+    var(--background);
+}
+
+.topBar {
+  width: min(1180px, 100%);
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topBar h1 {
+  font-size: clamp(28px, 4vw, 46px);
+  line-height: 1;
+  font-weight: 900;
+}
+
+.kicker {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.stagePill,
+.stageMeta {
+  border: 1px solid var(--line);
+  color: var(--foreground);
+  background: rgba(255, 255, 255, 0.07);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.stagePill {
+  display: grid;
+  gap: 3px;
+  justify-items: end;
+}
+
+.stagePill small {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.stagePill strong {
+  color: var(--gold);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.stagePill.bossWarning {
+  border-color: rgba(245, 185, 66, 0.62);
+  background: rgba(245, 185, 66, 0.12);
+}
+
+.controlDeck,
+.fightShell {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+}
+
+.controlDeck {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.uploadPanel,
+.selectionPanel,
+.resultPanel,
+.fightShell,
+.fallbackPanel {
+  border: 1px solid var(--line);
+  background: rgba(24, 32, 44, 0.88);
+  border-radius: 8px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+}
+
+.uploadPanel,
+.selectionPanel,
+.resultPanel,
+.fallbackPanel {
+  padding: 16px;
+}
+
+.fallbackPanel {
+  width: min(760px, 100%);
+  margin: 18vh auto 0;
+  display: grid;
+  gap: 14px;
+}
+
+.fallbackPanel h1 {
+  font-size: clamp(26px, 4vw, 42px);
+  line-height: 1.05;
+}
+
+.fallbackPanel p {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.resultPanel {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.resultPanel.victory {
+  border-color: rgba(66, 184, 131, 0.5);
+}
+
+.panelHeader,
+.fightHeader,
+.buttonRow,
+.fightStatus {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.panelHeader {
+  margin-bottom: 14px;
+}
+
+.panelHeader h2,
+.fightHeader h2,
+.resultPanel h2 {
+  font-size: 20px;
+  line-height: 1.15;
+}
+
+.panelHeader p,
+.fightHeader p,
+.resultPanel p,
+.uploadDrop small {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.fightHeader .bossText {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.uploadDrop {
+  position: relative;
+  min-height: 152px;
+  border: 1px dashed rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  text-align: center;
+  cursor: pointer;
+  padding: 18px;
+}
+
+.uploadDrop input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.uploadDrop span {
+  font-weight: 900;
+  color: var(--foreground);
+}
+
+.errorText {
+  margin-top: 10px;
+  color: var(--danger);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.buttonRow {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.primaryButton,
+.secondaryButton {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.primaryButton {
+  background: var(--gold);
+  color: #14120c;
+}
+
+.secondaryButton {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: var(--line);
+  color: var(--foreground);
+}
+
+.primaryButton:disabled,
+.secondaryButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.helpGrid {
+  margin-top: 16px;
+  display: grid;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.emptyState {
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  color: var(--muted);
+  text-align: center;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.emptyState strong {
+  color: var(--foreground);
+  font-size: 18px;
+}
+
+.emptyState span {
+  max-width: 320px;
+  line-height: 1.45;
+}
+
+.rosterGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.fighterCard {
+  --accent: var(--blue);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.055);
+  border-radius: 8px;
+  padding: 10px;
+  text-align: left;
+  display: grid;
+  gap: 10px;
+  min-height: 166px;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.fighterSelectButton {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.fighterCard:hover,
+.fighterCard.selected {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, rgba(255, 255, 255, 0.055));
+}
+
+.fighterCard.selected {
+  transform: translateY(-1px);
+}
+
+.portraitFrame {
+  width: 58px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 6px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02)),
+    #0f1420;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.portraitFrame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.demoPortrait {
+  width: 36px;
+  height: 52px;
+  border-radius: 16px 16px 6px 6px;
+  background: linear-gradient(135deg, var(--accent), #f8fbff);
+  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.04);
+}
+
+.fighterInfo {
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  gap: 4px;
+}
+
+.fighterInfo strong,
+.fighterInfo small,
+.fighterInfo em {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fighterInfo strong {
+  font-size: 14px;
+}
+
+.fighterInfo small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.fighterInfo em {
+  color: var(--gold);
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.statGrid span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.statGrid strong {
+  color: var(--foreground);
+  font-size: 12px;
+}
+
+.fighterActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.miniFileButton,
+.textButton {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  min-height: 30px;
+  padding: 0 9px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+}
+
+.miniFileButton {
+  position: relative;
+  overflow: hidden;
+}
+
+.miniFileButton input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.textButton {
+  color: #ffb5ae;
+}
+
+.startPanel {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.helperText {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.fightShell {
+  padding: 14px;
+}
+
+.fightHeader {
+  padding-bottom: 12px;
+}
+
+.fightActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.audioSlider {
+  min-height: 40px;
+  padding: 0 10px;
+  display: inline-grid;
+  grid-template-columns: auto 72px;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.055);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.audioSlider input {
+  width: 72px;
+  accent-color: var(--gold);
+}
+
+.canvasWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #05070d;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.canvasWrap canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.debugOverlay {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+
+.debugOverlay span {
+  min-height: 24px;
+  padding: 5px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  background: rgba(3, 6, 12, 0.72);
+  color: #f8fbff;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.fightStatus {
+  min-height: 38px;
+  color: var(--muted);
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+
+.fightStatus span:first-child {
+  color: var(--foreground);
+  font-weight: 900;
+}
+
+.fightStatus span:last-child {
+  color: rgba(248, 251, 255, 0.72);
+}
+
+.touchControls {
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.touchCluster {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.attackCluster {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.touchCluster button {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--foreground);
+  font-weight: 900;
+  touch-action: none;
+  user-select: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .primaryButton:hover {
+    filter: brightness(1.05);
+  }
+
+  .secondaryButton:hover,
+  .touchCluster button:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+}
+
+@media (max-width: 820px) {
+  .appShell {
+    padding: 14px;
+  }
+
+  .topBar {
+    align-items: flex-start;
+  }
+
+  .controlDeck {
+    grid-template-columns: 1fr;
+  }
+
+  .resultPanel {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .touchControls {
+    display: grid;
+  }
+}
+
+@media (max-width: 560px) {
+  .topBar {
+    flex-direction: column;
+  }
+
+  .stagePill {
+    white-space: normal;
+  }
+
+  .panelHeader,
+  .fightHeader,
+  .fightStatus {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .fightActions {
+    justify-content: flex-start;
+  }
+
+  .rosterGrid {
+    grid-template-columns: 1fr;
   }
 }

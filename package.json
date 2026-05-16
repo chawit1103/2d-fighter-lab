@@ -1,12 +1,15 @@
 {
-  "name": "2dfighter-scaffold-codex",
+  "name": "2dfighter",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/run-game-tests.mjs",
+    "qa:deploy": "node scripts/deploy-health.mjs"
   },
   "dependencies": {
     "next": "16.2.6",
